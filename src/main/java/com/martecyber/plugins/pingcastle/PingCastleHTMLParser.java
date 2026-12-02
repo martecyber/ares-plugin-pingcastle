@@ -110,7 +110,7 @@ public class PingCastleHTMLParser implements ImportParser {
         if (templateId.length() > 200) templateId = templateId.substring(0, 200);
 
         String raw;
-        try { raw = MAPPER.writeValueAsString(Map.of("title", title, "score", score, "text", text.substring(0, Math.min(500, text.length())))); }
+        try { raw = MAPPER.writeValueAsString(Map.of("title", title, "score", score, "text", text, "html", block)); }
         catch (Exception e) { raw = "{}"; }
 
         result.addDetection(new ParsedDetection(title, severity,
@@ -141,7 +141,8 @@ public class PingCastleHTMLParser implements ImportParser {
                 String templateId = "pingcastle-" + name.toLowerCase().replaceAll("[^a-z0-9]+", "-");
                 if (templateId.length() > 200) templateId = templateId.substring(0, 200);
                 String raw;
-                try { raw = MAPPER.writeValueAsString(Map.of("name", name, "score", score)); } catch (Exception e) { raw = "{}"; }
+                try { raw = MAPPER.writeValueAsString(Map.of("name", name, "score", score, "cells", cells, "html", row)); }
+                catch (Exception e) { raw = "{}"; }
                 result.addDetection(new ParsedDetection(name, severity, "Risk points: " + score, null, templateId, raw));
             } catch (NumberFormatException ignored) {}
         }
